@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern User Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    .aspect-video {
+      aspect-ratio: 16 / 9;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-glow {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-glow:hover {
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in {
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+
+    .glass-effect {
+      backdrop-filter: blur(16px);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 font-sans leading-normal tracking-normal min-h-screen">
+
+  <div class="container mx-auto p-4">
+
+    <div
+      class="glass-effect rounded-2xl shadow-2xl p-8 mb-8 flex items-center justify-between animate-fade-in border border-white/20">
+      <div>
+        <h1 class="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+          Explore Curated Travel Experiences</h1>
+        <p class="text-gray-600 mt-1">Welcome back! Here are your travel packages</p>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 p-4">
+      <% if (typeof data !== 'undefined' && data.length > 0) { %>
+        <% data.forEach((pkg, index) => { %>
+          <div
+            class="glass-effect rounded-2xl card-glow transition-all duration-500 overflow-hidden group animate-fade-in border border-white/20"
+            style='animation-delay: <%= (index * 0.1).toFixed(1) %>s;'>
+            <div class="relative w-full aspect-video bg-gradient-to-br from-gray-100 to-gray-200 overflow-hidden">
+              <% if (pkg.video) { %>
+                <video controls autoplay loop muted class="w-full h-full object-cover">
+                  <source src="<%= pkg.video %>" type="video/mp4">
+                </video>
+                <div
+                  class="absolute top-4 right-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-medium">
+                  ▶ Preview
+                </div>
+              <% } else { %>
+                <div
+                  class="h-full flex items-center justify-center text-gray-500 bg-gradient-to-br from-gray-100 to-gray-200">
+                  <div class="text-center">
+                    <svg class="w-12 h-12 text-gray-400 mx-auto mb-2" fill="none" stroke="currentColor"
+                      viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z">
+                      </path>
+                    </svg>
+                    <span class="font-medium">No Video Available</span>
+                  </div>
+                </div>
+              <% } %>
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              </div>
+            </div>
+
+            <div class="p-6">
+              <h3 class="font-bold text-2xl text-gray-800 mb-3 truncate">
+                <%= pkg.packageName %>
+              </h3>
+              <p class="text-gray-600 text-sm mb-6 line-clamp-2 leading-relaxed">
+                <%= pkg.packageDescription || "Discover amazing experiences and create unforgettable memories with this carefully curated travel package." %>
+              </p>
+              <div
+                class="flex flex-col sm:flex-row justify-between items-start sm:items-center pt-4 border-t border-gray-100">
+                <div class="mb-3 sm:mb-0">
+                  <span
+                    class="text-3xl font-extrabold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">₹
+                    <%= pkg.packagePrice %></span>
+                  <span class="text-gray-500 text-sm ml-1">per person</span>
+                </div>
+                <button
+                  class="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-semibold px-8 py-3 rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-500/50 w-full sm:w-auto">
+                  Book Now
+                </button>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="col-span-full flex flex-col items-center justify-center py-16 text-center">
+          <div
+            class="w-24 h-24 bg-gradient-to-br from-gray-100 to-gray-200 rounded-full flex items-center justify-center mb-6">
+            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4">
+              </path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-2">No Packages Available</h3>
+          <p class="text-gray-600 max-w-md">We're working on bringing you amazing travel packages. Check back soon
+            for exciting destinations!</p>
+        </div>
+      <% } %>
+    </div>
+  </div>
+
+</body>
+
+</html>

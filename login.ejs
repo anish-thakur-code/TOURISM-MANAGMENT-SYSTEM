@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Tourism Management System</title>
+    <link rel="stylesheet" href="/CSS/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-form-section">
+            <h2 class="form-title">Welcome Back!</h2>
+            <p class="form-subtitle">Sign in to your account to continue</p>
+            
+            <div id="login-success" class="success-message">
+                Login successful! Welcome to TourismMS.
+            </div>
+            
+            <form action="/login" method="post" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                
+                <div class="forgot-password">
+                    <a href="#">Forgot your password?</a>
+                </div>
+                
+                <button type="submit" class="form-btn">Sign In</button>
+            </form>
+            
+            <div class="switch-form">
+                Don't have an account? <a href="register">Sign up here</a>
+            </div>
+        </div>
+        
+        <div class="login-info-section">
+            <h3 class="info-title">Explore the World</h3>
+            <p class="info-text">Join thousands of travelers who trust TourismMS for their perfect vacation experiences.</p>
+            <ul class="info-features">
+                <li>Curated travel packages</li>
+                <li>24/7 customer support</li>
+                <li>Best price guarantee</li>
+                <li>Secure booking system</li>
+            </ul>
+        </div>
+    </div>
+
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <!-- Add Package Form -->
+    <div class="card">
+      <div class="card-header bg-white">
+        <h5 class="mb-0">Add New Package</h5>
+      </div>
+      <div class="card-body">
+        <form action="/addPackage" method="post" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label for="packageName" class="form-label">Package Name</label>
+            <input type="text" name="packagename" class="form-control" id="packageName" placeholder="Enter package name" required>
+          </div>
+          <div class="mb-3">
+            <label for="packageType" class="form-label">Package Type</label>
+            <input type="text" name="packagetype" class="form-control" id="packageType" placeholder="e.g., Family, Adventure, Honeymoon">
+          </div>
+          <div class="mb-3">
+            <label for="packageLocation" class="form-label">Location</label>
+            <input type="text" name="location" class="form-control" id="packageLocation" placeholder="Enter package location">
+          </div>
+          <div class="mb-3">
+            <label for="packagePrice" class="form-label">Price</label>
+            <input type="number" name="price" class="form-control" id="packagePrice" placeholder="Enter price">
+          </div>
+       <div class="mb-3">
+  <label for="addVideo" class="form-label">Add Video</label>
+  <input type="file" name="video" accept="video/*" class="form-control" id="addVideo">
+</div>
+
+          <div class="mb-3">
+            <label for="packageDescription" class="form-label">Description</label>
+            <textarea name="description" class="form-control" id="packageDescription" rows="3" placeholder="Enter package description"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Add Package</button>
+          <button type="reset" class="btn btn-secondary">Reset</button>
+        </form>
+      </div>
+    </div>
+</body>
+</html>

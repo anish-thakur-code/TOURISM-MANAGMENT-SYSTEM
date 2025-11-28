@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registered Users</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Make table scrollable horizontally on small screens */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    /* Allow Full Name column to wrap text */
+    td:nth-child(2), th:nth-child(2) {
+      white-space: normal;
+      text-align: left;
+      width: 25%; /* Adjust as needed */
+    }
+
+    /* Allow Email column to show full text or truncate with ellipsis */
+    td:nth-child(3), th:nth-child(3) {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+      text-align: left;
+    }
+
+    /* Center other columns */
+    td:nth-child(1), td:nth-child(4), td:nth-child(5), td:nth-child(6),
+    th:nth-child(1), th:nth-child(4), th:nth-child(5), th:nth-child(6) {
+      text-align: center;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="card shadow-lg">
+      <div class="card-header bg-success text-white">
+        <h5 class="mb-0">Registered Users</h5>
+      </div>
+      <div class="card-body table-responsive">
+        <table class="table table-bordered table-hover table-striped">
+          <thead class="table-dark">
+            <tr>
+              <th>Sr. No.</th>
+              <th>Full Name</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Password</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% user.forEach((usr, index) => { %>
+              <tr>
+                <td><%= index + 1 %></td>
+                <td><%= usr.fullname %></td>
+                <td><%= usr.email %></td>
+                <td><%= usr.mobile %></td>
+                <td><%= usr.password%></td>
+                <td>
+                 <!-- <a href="/admin/editUser/<%= usr._id %>" class="btn btn-sm btn-primary">Edit</a> -->
+                  <a href="/admin/deleteuser/<%= usr._id %>" class="btn btn-sm btn-danger"onclick="return confirm('Are you sure you want to delete this user?');">Delete</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

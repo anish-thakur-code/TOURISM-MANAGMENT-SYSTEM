@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Tourism Management System</title>
+    <link rel="stylesheet" href="/CSS/register.css">
+</head>
+
+<body>
+    <div class="register-container">
+        <div class="register-form-section">
+            <h2 class="form-title">Create Account</h2>
+            <p class="form-subtitle">Join us and start your journey today</p>
+
+            <div id="register-success" class="success-message">
+                Registration successful! Welcome to TourismMS family.
+            </div>
+
+            <form action="/register" method="post" id="register-form">
+                <div class="form-group">
+                    <label for="register-name">Full Name</label>
+                    <input type="text" id="register-name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-phone">Phone Number</label>
+                    <input type="tel" id="register-phone" name="mobile" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" name="password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="register-confirm">Confirm Password</label>
+                    <input type="password" id="register-confirm" name="cpassword" required>
+                </div>
+
+                <button type="submit" class="form-btn">Create Account</button>
+            </form>
+
+            <div class="switch-form">
+                Already have an account? <a href="login">Sign in here</a>
+            </div>
+        </div>
+
+        <div class="register-info-section">
+            <h3 class="info-title">Start Your Adventure</h3>
+            <p class="info-text">Create your account and unlock exclusive travel deals and personalized recommendations.
+            </p>
+            <ul class="info-features">
+                <li>Personalized recommendations</li>
+                <li>Exclusive member discounts</li>
+                <li>Trip planning tools</li>
+                <li>Travel community access</li>
+            </ul>
+        </div>
+    </div>
+</body>
+
+</html>
